@@ -47,6 +47,9 @@ spec:
           volumeMounts:
             - name: "data"
               mountPath: "/var/lib/mysql"
+          {{- if .Values.resources.database }}
+          resources: {{- toYaml .Values.resources.database | nindent 12 }}
+          {{- end }}
           readinessProbe:
             {{- include "spider.readinessProbeTimings" . | nindent 12 }}
             exec: &health-check

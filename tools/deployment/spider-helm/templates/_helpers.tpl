@@ -143,3 +143,22 @@ Gets the bundled database port or external `spiderConfig.database.port`.
 {{- .Values.spiderConfig.database.port -}}
 {{- end -}}
 {{- end }}
+
+{{/*
+Creates a pod's scheduling settings: `affinity`, `nodeSelector`, `tolerations`, and
+`topologySpreadConstraints`, each rendered only when set.
+
+@param {object} . A `scheduling.<component>` value
+@return {string} YAML-formatted pod spec fields, or an empty string if none is set
+*/}}
+{{- define "spider.podScheduling" -}}
+{{- $fields := dict -}}
+{{- range $field := list "affinity" "nodeSelector" "tolerations" "topologySpreadConstraints" -}}
+{{- with index $ $field -}}
+{{- $_ := set $fields $field . -}}
+{{- end -}}
+{{- end -}}
+{{- with $fields -}}
+{{- toYaml . -}}
+{{- end -}}
+{{- end }}{{/* define "spider.podScheduling" */}}
